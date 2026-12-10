@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAMJUlEQVR4nO2dy3LbyBWGT19AkzR1SZVrKhrGXtij8SLLSDNPYc3S3mWfB8reO3s58itkkRp7HmBKlhczwyhZRaJoEiKA7hQAkUZI3ezuRp8GzlcuueySVCD44e8G0acPe/DgKyCIL4V/8U8SBAlEmEIJRBhBAhFGkECEESQQYQQJRBhBAhFGkECEESQQYQQJRBhBAhFGkECEESQQYQQJRBghzX68OTAAkX9lt36nBp3lX4kWC7SuS5/xHS66jN+cyQog1upEZVOtlv/ZZqVkO6VZ0YUDG3Lx7N7GUEh+Ywgp0KMsfXNxPlKZKpxZUaptMsn2eLOURq7pwgG6wHaE7LPbJ4W7Qj0VnRguI6iqVAp6KVNLTGINXhPN8uvj0psB40MuS2kksHVdGLDCs9vRAIUZn9yYanWSpTHo9JNM6WRhUgq6wRo1U6ClOkMuvxHRQe5NNKhIc3dd4DOVmhYyTXKTksOL8/dZMlJpgzVqmkAr6vxwb/MbEQ0Lb+xKc6tMU61GWfo+S368GDdYo+YIdIM6Ephrb9bRAGkLNGqCQNjUaZVGwQvEAe6DeCjQqXOrRr9l6UfIPn2aFCYBC1QGz4DxPdl93t3cFR2E6lyn0VE2fx2P36XxJPAokqEHz66Inve29uS9ARNo1SlhABGwTSb6ku8I0ee8Pzs7CjyKgkwgDrAFYi+6DJ4/STkAEdZjYQUwgez3dBFFSXwWpkMy0GFrX3b/2t/eDyF4roQDbIDYLaKoxzmbnr4NcziTAQ9bUXcrtOBZH9G2mNyPGOtv98IczoIZwhowbDVyOJMB2bMfhT1sfcZwFo5DMjB7Ah+27jKcQX8bwnEIu0BtsGf9xQbkEGqBWmVPoA7hFaiF9oToEF6BBsD/0j571h1S09Ofktk4v1fDCFKBImCPZPSiu9lCe1YcmnU3/63TX9J5gnJ9LMa3hhfx80RET0RnALeUSTQYfnkeOk/y5ZRIzwNHe+U97249klHkfAkhaqIiiZ93t9AmsUQ79dmLugN8ftfPAPhe1NVYJ0O4BPI79Vkvt1innoXVAU2GZMunPusFFcuCryuPsFoPxOqSqToZGqUpqrt6iW3wqm3qs1wfuFbSdVlyuk61gLVaXCbdP5hbToY+Ko1qIJPYBq8apj4rK5QPL8YrRaU3/OwR479k82V560GNq7DLydAU2UCGRaAesMfuB68baiTuWNY+1tnHLCsL7I8YP8qS2hbzLweyxyL6NU1IoNX4+aGz6W7wslVeU/ye8u9cpmmmRir/hfVotDxRH7IESQhJPPHzWEQ9N/YsV2zZrczSAAnoKzVyt95tea6QhJBsfPwogDPI3iXx62LNqPWiPr2mkdMVt9hCSDY4fspha6Kzt+nFS8er1nVFoxOVzrTWzhZPogoh2dT48bLQWBcanensbRLr6enMzfJtVCEkmxo/E1A/JfErH6UOqhg0/5nEI5XuiuhFb+u7qLdp9bMJPCEkGxk/Cehf0+RVfPaPJB7r/DOems+xKvLvKFP/URkw+COTT2XH4mvEE0K8efFTvHnqOJsfZ8lYZ4mnUj29mBUdZ8lxNp+AUkHdumIXKAI2lNFBZ8Nu/JTDx9skfhWPvcc7fMrCsfWVqWUIHXQ2hl4XvXgbwlheZsqGIupaffETUO+S+OX09OcknuB4YDQB9XMS8+kp629/b3Uy1C1O4H2vJXLeEqh48dLuiy8v99fxGaqF6GoRiq/jM7uhuLgIpd2LMACByvHrme34nYH+kE84EusTDkvTsuRDlszsCeToNAaTQF9bHb/K+PlxjmLqU9vhWT+NYQhU7NKS/7H4usv4sXuJ22Xm4AhdnMkABCquG9me+HEfQt6mQR4EcjFy448fR8fpfRrkMYGsjdxBxI+7Q/U7DfI2B7K4HD2U+HF0tHZP5ucSfOFVAnqUJochxE81hA7n41EgB4xOIOtXTAz6X0VlBQRCbPuAPYaQB4Hs3jWUi5TToDpzadvH7PFGrG6BrN81FFdzElD8WD9svzdivhLIzl1DOQF6Mz8Paz6R2D5sjzdiwc+BgpsAuTjsds2B3BS3B4YO87AbKBDhFxKIMIIEIowggQgjSCDCCBKIMIIEItotkN/FDG07bBQC2f0Mze+CTjxPlH19LOlBoMY8R/ximvREuW6BmvQc0YTGPFHmDXiO6LeuBcMxe3yiHPwcKMRpUNf2AbdrDuRmlw+HO7zaJbrcVWMzrHkbLoHsXjFIdsrxdbR+V4b4EcjuXUMN20zbInJwqH4X9XoQyMVdQygh1LN9nN4X9XpMIJt3DUGEUOTmIP0u6vU2B7Jei4M/hHoOjtB7VZO3uzDrIzfyEIocxo/PqiY/AjkauRctf9C1qOWLXnp248f7BMhzAo3y/b9t7sGLs0Utd9ZGWAN8LE6jxwTytkvr4sUn38pOx945RdiiduCsjXBxESZ2L8LPhfveVePc7q4ay8v9RRfFZChy1kZ4scuH56pcnzHvaF+faovaTSYiT9sos8KeTSYctRFGsiuSxLBd12MRuWgl8aK7BRrqb7YChcT3QTwUMm+24qCNMJ5N2Tx361leRtZP8QD4d1H3aybrbPdUHUb38lnzst2T5aRHEj/+BXIXQhxgA8Su5DtC9DhnjhvOVRb6sAHj+zKfNTtqOIcnfvwL5DSEylnIFpP7EWP97Z6blpdVdfqMD7l02vISVfygEMhdCFUHlO+j7pBJu01319WpoekuqvhBIZDTEFoZzoYif49tacSuUsd193hU8YNFINchVL2p7l+jUfHZpr51Zdainis/wn696iCMHywCVRrtzIdSunsKcaVGhxfjkcrbYsZanaislOk6+ozvcNEtRBlycVCXOtVOjHjiB5FAy85+fc7tdmW7VaNvRRSDTouHSm8uzkcqU9e8PbyQ5tm9jaGQElgX2E4t6lR76SHpxIhOoGVnv/vx2Y7tFrU3a3RfCl28H7tCPRWdGK6NIF4UVJTSFL+B1VaevOylh6cTIzqBll3ZXA9k6yVapQZVma7//vqkubKNMLZeeogEqg5kPc7rX5JRlQkPClkbYdQCOW1RGygTfG2EUQu0vOB6dU2GMJOgbCNcBeP1XZ0MYRvy60QhnvqgFqg6GUJ75bV86oN3CFufDEF/G9Ua5zrteYl16hOAQMuTCC1zSFXswR/AeAVqp0MqKHuwC9Q2h1Ro9gQg0BUOuVnm5xedlyfric7ephcB2ROGQFWH9PR09mmhcUOiSOV3DNnvaVr/8m1z2IMHX0EgVEsdnK4Zrf/aeJfEr4sVt/UXkLQigapX6lGmTlQ601oHPpzplWHL/Zr/tgtUnvQE9JkOfjhTIQ9boQ5hNw1n4USRXgTPu/Qi0GEr4AS6cjibaj0toqiepaWG6ky1GmWL4Alz2GpCAq1HUZ2L203Ueb9YzB908DRHIF/lNSbqjNwUN3qhCQLh1Eg3XZ2mCXSrRvUsZ9aX2343X51mCnSlRgd5IU40cFZQoRfSAMBUq5MsnRR7hx1enDdYnSYLtKLRDheDQqb1kq7KN99VqaouJaU0/19clk4WZYpNVaf5Aq0UI68UlZYy8cKZlYKvm1nqoop/qkpFYrW89S6F0g2g+QJdV9ZeysTXSk5Lpa5DrRWwKoBqTXRLvGmjQNfJVLKi1HWs6FLSNmma8Em0lQ4B1Td9rLOPWVZV6vqfba8u67RUoLsoRdyFsJ5hE+gggQgjSCDCCBKIMIIEIowggQgjSCDCCBKIMIIEIowggQgjSCDCCBKIMIIEIowggQgjSCDCCBKIMIIEIowggQgjSCDCCBKI8Lqofr0+hggFK+UlpgL1gD0UUe+2cioCGwpgptVvWTI1U8hIoAjYI9n5W/cP38hIUAgFRQb6fZr8Pf7vcTo36eRiIYGeyM6f293VK0SSfMsH1jN+1yzMgWQRRSRQcEgbG9zQ1IUwggQijCCBCCNIIMIIEogwggQijCCBCCNIIMLrB4nlxl5ou5oT15HkmxJbeNtMBZqBPk7nDDQ9CwuLLH/jkpmxQqa7tPbpaXyYoHgaf5lA2ZzWA4W7HgjFHIg2N20tdBdGGEECEUaQQIQRJBBhBAlEGEECEUaQQIQRJBBhBAlEGEECEUaQQIQRJBBhBAlEGEECEUaQQIQRJBBhBAlEGEECEUaQQASY8D+RexKCOZOexgAAAABJRU5ErkJggg==">
+<title>Camera GPS – Đóng dấu ảnh</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  :root { --red:rgba(255,40,60,.8); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:#000; color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+  #stage { position:fixed; inset:0; overflow:hidden; }
+  video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:center; }
+  /* Live HUD */
+  .hud { position:absolute; inset:0; pointer-events:none; }
+  .reticle { position:absolute; left:50%; top:45%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+             border:9px solid rgba(255,30,40,.85); box-shadow:0 0 14px rgba(255,0,0,.8), inset 0 0 10px rgba(255,0,0,.6); }
+  .hud-speed { position:absolute; left:50%; top:60%; transform:translateX(-30%); color:var(--red); text-shadow:0 0 10px rgba(255,0,0,.7);
+               font:700 64px/1 "Courier New",monospace; opacity:.9; white-space:nowrap; }
+  .hud-speed small { font:400 26px "Varela Round",Verdana,sans-serif; margin-left:12px; }
+  .hud-dist { position:absolute; left:50%; top:calc(60% + 72px); transform:translateX(-10%); color:var(--red); opacity:.9;
+              font:700 34px/1 "Courier New",monospace; text-shadow:0 0 8px rgba(255,0,0,.7); }
+  .hud-info { position:absolute; left:10px; bottom:120px; color:rgb(242,38,42); font:500 14px/1.16 Roboto,Arial,sans-serif;
+              max-width:calc(100% - 20px); }
+  .hud-map { position:absolute; right:0; top:0; width:38vw; max-width:260px; aspect-ratio:4/3; background:#cfe9dc; }
+  .hud-map canvas { width:100%; height:100%; display:block; }
+  .gps-badge { position:absolute; left:10px; top:calc(10px + env(safe-area-inset-top)); background:rgba(0,0,0,.55); padding:5px 9px; border-radius:14px; font-size:12px; }
+  .gps-badge.ok { color:#7CFC9A; } .gps-badge.bad { color:#ffb84d; }
+  /* Controls */
+  .bar { position:absolute; left:0; right:0; bottom:0; padding:14px 18px calc(18px + env(safe-area-inset-bottom));
+         display:flex; align-items:center; justify-content:space-between; background:linear-gradient(transparent,rgba(0,0,0,.75)); }
+  .btn { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:12px; padding:10px 14px; font-size:14px; }
+  .shutter { width:74px; height:74px; border-radius:50%; border:5px solid #fff; background:var(--red); box-shadow:0 0 0 3px rgba(0,0,0,.4); }
+  .shutter:active { transform:scale(.94); }
+  .zoom { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(108px + env(safe-area-inset-bottom)); display:flex; gap:6px; }
+  .zoom button { min-width:44px; padding:6px 8px; border-radius:16px; border:none; background:rgba(0,0,0,.55); color:#fff; font-weight:600; }
+  .zoom button.on { background:#ffd400; color:#000; }
+  /* Sheets */
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; flex-direction:column; z-index:10; overflow:auto; }
+  .sheet.open { display:flex; }
+  .sheet header { display:flex; justify-content:space-between; align-items:center; padding:14px 16px calc(0px); padding-top:calc(14px + env(safe-area-inset-top)); }
+  .sheet h2 { margin:0; font-size:18px; }
+  .form { padding:8px 16px 30px; display:grid; gap:14px; }
+  .form label { display:grid; gap:6px; font-size:13px; color:#bbb; }
+  .form input[type=text], .form textarea { width:100%; padding:10px; border-radius:10px; border:1px solid #444; background:#151515; color:#fff; font-size:15px; }
+  .form textarea { min-height:64px; resize:vertical; }
+  .row { display:flex; align-items:center; gap:10px; font-size:15px; color:#eee !important; grid-template-columns:none !important; }
+  .note { font-size:12px; color:#999; line-height:1.5; }
+  #preview img { width:100%; height:auto; display:block; }
+  .pv-actions { display:flex; gap:10px; padding:12px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .pv-actions .btn { flex:1; text-align:center; }
+  .toast { position:fixed; left:50%; top:20%; transform:translateX(-50%); background:rgba(0,0,0,.8); padding:10px 16px; border-radius:10px; display:none; z-index:20; }
+  #fileInput { display:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline autoplay muted></video>
+  <div class="hud">
+    <div class="hud-map"><canvas id="mapLive" width="400" height="300"></canvas></div>
+    <div class="reticle"></div>
+    <div class="hud-speed" id="hudSpeed">--<small>km/h</small></div>
+    <div class="hud-dist" id="hudDist"></div>
+    <div class="hud-info" id="hudInfo"></div>
+    <div class="gps-badge bad" id="gpsBadge">Đang chờ GPS…</div>
+  </div>
+  <div class="zoom" id="zoomBar"></div>
+  <div class="bar">
+    <button class="btn" id="btnSettings">⚙ Cài đặt</button>
+    <button class="shutter" id="btnShot" aria-label="Chụp"></button>
+    <button class="btn" id="btnPin">📍 Ghim điểm</button>
+  </div>
+</div>
+<input type="file" id="fileInput" accept="image/*" capture="environment">
+
+<!-- Settings -->
+<div class="sheet" id="settings">
+  <header><h2>Cài đặt thông tin trên ảnh</h2><button class="btn" data-close>Xong</button></header>
+  <div class="form">
+    <label>Mô tả vị trí (dòng 3; để trống để dùng địa chỉ tự động)
+      <textarea id="setPlace" placeholder="VD: Km 1311+200 QL1 (Đường đôi, có biển báo giới hạn tốc độ 50km/h), xã …"></textarea></label>
+    <label>Người chụp / ghi chú (dòng 4)
+      <input type="text" id="setUser" placeholder="VD: Họ tên, đơn vị"></label>
+    <label class="row"><input type="checkbox" id="setMap" checked> Chèn bản đồ góc phải trên</label>
+    <label class="row"><input type="checkbox" id="setAddr" checked> Tự tra địa chỉ từ GPS (cần mạng)</label>
+    <label class="row"><input type="checkbox" id="setSpeed" checked> Hiện tốc độ GPS của điện thoại</label>
+    <label class="row"><input type="checkbox" id="setDist" checked> Hiện khoảng cách tới điểm đã ghim</label>
+    <label class="row"><input type="checkbox" id="setReticle" checked> Hiện vòng tròn ngắm</label>
+    <p class="note">
+      Tốc độ là tốc độ di chuyển của chính điện thoại do GPS đo; khoảng cách là khoảng cách GPS từ vị trí hiện tại tới điểm bạn bấm “Ghim điểm”.
+      Điện thoại không đo được tốc độ hay khoảng cách của phương tiện khác, nên ảnh luôn ghi rõ nguồn “GPS thiết bị”.<br>
+      Bản đồ © OpenStreetMap contributors, © CARTO. Địa chỉ: Nominatim (OSM).
+    </p>
+  </div>
+</div>
+
+<!-- Preview -->
+<div class="sheet" id="preview">
+  <header><h2>Ảnh đã chụp</h2><button class="btn" data-close>Chụp tiếp</button></header>
+  <div><img id="pvImg" alt="Ảnh đã đóng dấu"></div>
+  <div class="pv-actions">
+    <button class="btn" id="btnSave">⬇ Lưu ảnh</button>
+    <button class="btn" id="btnShare">↗ Chia sẻ</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const video = $('video');
+
+/* ---------- Settings ---------- */
+const S = Object.assign({ place:'', user:'', map:true, addr:true, speed:true, dist:true, reticle:true },
+  JSON.parse(localStorage.getItem('gpscam') || '{}'));
+const bind = [['setPlace','place','value'],['setUser','user','value'],['setMap','map','checked'],['setAddr','addr','checked'],
+              ['setSpeed','speed','checked'],['setDist','dist','checked'],['setReticle','reticle','checked']];
+bind.forEach(([id,k,p]) => { $(id)[p] = S[k]; $(id).addEventListener('input', () => { S[k] = $(id)[p]; save(); refreshHud(); }); });
+function save(){ localStorage.setItem('gpscam', JSON.stringify(S)); }
+
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.sheet').classList.remove('open'));
+$('btnSettings').onclick = () => $('settings').classList.add('open');
+
+function toast(msg, ms=1800){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms); }
+
+/* ---------- Formatting ---------- */
+const pad = (n,l=2) => String(n).padStart(l,'0');
+const fmtTime = d => `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+function dms(v){ const a=Math.abs(v), d=Math.floor(a), mf=(a-d)*60, m=Math.floor(mf), s=(mf-m)*60;
+  return `${d}° ${m},00' ${s.toFixed(2).replace('.',',')}"`; }
+const fmtCoord = (lat,lon) => `${dms(lat)}, ${dms(lon)}`;
+function haversine(a,b){ const R=6371000, r=x=>x*Math.PI/180;
+  const dLat=r(b.lat-a.lat), dLon=r(b.lon-a.lon);
+  const h=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h)); }
+
+/* ---------- GPS ---------- */
+let pos = null, prev = null, speedKmh = null, address = '', pin = JSON.parse(localStorage.getItem('gpscam_pin')||'null');
+let lastGeo = null;
+if ('geolocation' in navigator) {
+  navigator.geolocation.watchPosition(p => {
+    const cur = { lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy, t:p.timestamp };
+    if (p.coords.speed != null && !isNaN(p.coords.speed)) speedKmh = p.coords.speed * 3.6;
+    else if (prev && cur.t > prev.t) speedKmh = haversine(prev,cur) / ((cur.t-prev.t)/1000) * 3.6;
+    prev = cur; pos = cur;
+    const b=$('gpsBadge'); b.className='gps-badge ok'; b.textContent=`GPS ±${Math.round(cur.acc)} m`;
+    maybeGeocode(); maybeMap(); refreshHud();
+  }, err => { const b=$('gpsBadge'); b.className='gps-badge bad'; b.textContent='GPS lỗi: '+err.message; },
+  { enableHighAccuracy:true, maximumAge:1000, timeout:20000 });
+} else { $('gpsBadge').textContent = 'Thiết bị không hỗ trợ GPS'; }
+
+$('btnPin').onclick = () => {
+  if (!pos) return toast('Chưa có tín hiệu GPS');
+  pin = { lat:pos.lat, lon:pos.lon }; localStorage.setItem('gpscam_pin', JSON.stringify(pin));
+  toast('Đã ghim điểm hiện tại'); refreshHud();
+};
+
+async function maybeGeocode(){
+  if (!S.addr || !pos) return;
+  if (lastGeo && haversine(lastGeo,pos) < 60) return;
+  lastGeo = { lat:pos.lat, lon:pos.lon };
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${pos.lat}&lon=${pos.lon}&zoom=16&accept-language=vi`);
+    const j = await r.json(); const a = j.address || {};
+    const parts = [a.road, a.village || a.suburb || a.quarter || a.town || a.city_district, a.county || a.city, a.state].filter(Boolean);
+    address = [...new Set(parts)].join(', ') || j.display_name || '';
+    refreshHud();
+  } catch { lastGeo = null; }
+}
+
+/* ---------- Map inset (OSM tiles) ---------- */
+const MAP_W = 400, MAP_H = 300, ZOOM = 16;
+const mapCanvas = document.createElement('canvas'); mapCanvas.width = MAP_W; mapCanvas.height = MAP_H;
+let mapReady = false, mapAt = null; const tileCache = new Map();
+function loadTile(z,x,y){
+  const k=`${z}/${x}/${y}`; if (tileCache.has(k)) return tileCache.get(k);
+  const pr = new Promise((res,rej) => { const im=new Image(); im.crossOrigin='anonymous';
+    im.onload=()=>res(im); im.onerror=rej; im.src=`https://a.basemaps.cartocdn.com/rastertiles/voyager/${k}.png`; });
+  tileCache.set(k, pr); pr.catch(()=>tileCache.delete(k)); return pr;
+}
+async function renderMap(lat, lon){
+  const n = 2**ZOOM, px = (lon+180)/360*n*256;
+  const lr = lat*Math.PI/180, py = (1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n*256;
+  const x0 = px - MAP_W/2, y0 = py - MAP_H/2;
+  const ctx = mapCanvas.getContext('2d'); ctx.fillStyle='#cfe9dc'; ctx.fillRect(0,0,MAP_W,MAP_H);
+  const jobs = [];
+  for (let tx=Math.floor(x0/256); tx<=Math.floor((x0+MAP_W)/256); tx++)
+    for (let ty=Math.floor(y0/256); ty<=Math.floor((y0+MAP_H)/256); ty++)
+      jobs.push(loadTile(ZOOM,((tx%n)+n)%n,ty).then(im => ctx.drawImage(im, tx*256-x0, ty*256-y0)).catch(()=>{}));
+  await Promise.all(jobs);
+  drawPinMarker(ctx, MAP_W/2, MAP_H/2);
+  ctx.font='600 11px sans-serif'; const at='© OpenStreetMap © CARTO'; const w=ctx.measureText(at).width;
+  ctx.fillStyle='rgba(255,255,255,.8)'; ctx.fillRect(MAP_W-w-8,MAP_H-16,w+8,16); ctx.fillStyle='#333'; ctx.fillText(at,MAP_W-w-4,MAP_H-4);
+  mapReady = true;
+  const live = $('mapLive').getContext('2d'); live.drawImage(mapCanvas,0,0);
+}
+function drawPinMarker(ctx,x,y){
+  ctx.save(); ctx.translate(x,y);
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(-4,-10,-13,-16,-13,-26); ctx.arc(0,-26,13,Math.PI,0); ctx.bezierCurveTo(13,-16,4,-10,0,0);
+  ctx.fillStyle='#ea4335'; ctx.fill(); ctx.strokeStyle='#a52714'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('A',0,-21); ctx.restore();
+}
+function maybeMap(){
+  if (!S.map || !pos) return;
+  if (mapAt && haversine(mapAt,pos) < 15) return;
+  mapAt = { lat:pos.lat, lon:pos.lon }; renderMap(pos.lat, pos.lon);
+}
+
+/* ---------- Live HUD ---------- */
+function infoLines(now){
+  const L = [fmtTime(now)];
+  L.push(pos ? fmtCoord(pos.lat,pos.lon) : 'Chưa có tọa độ GPS');
+  const place = S.place.trim() || (S.addr ? address : '');
+  if (place) L.push(place);
+  if (S.user.trim()) L.push(S.user.trim());
+  return L;
+}
+function distM(){ return (pin && pos) ? haversine(pin,pos) : null; }
+function refreshHud(){
+  $('hudSpeed').style.display = S.speed ? '' : 'none';
+  $('hudSpeed').firstChild.nodeValue = speedKmh==null ? '--' : String(Math.round(speedKmh));
+  const d = distM(); $('hudDist').style.display = (S.dist && d!=null) ? '' : 'none';
+  if (d!=null) $('hudDist').textContent = d.toFixed(1).replace('.',',') + ' m';
+  document.querySelector('.reticle').style.display = S.reticle ? '' : 'none';
+  document.querySelector('.hud-map').style.display = S.map ? '' : 'none';
+  $('hudInfo').innerHTML = infoLines(new Date()).map(s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join('<br>');
+}
+setInterval(refreshHud, 1000); refreshHud();
+
+/* ---------- Camera ---------- */
+let zoom = 1, hasStream = false;
+const ZOOMS = [1,2,3,5];
+ZOOMS.forEach(z => { const b=document.createElement('button'); b.textContent=z+'×'; b.onclick=()=>setZoom(z); $('zoomBar').appendChild(b); });
+function setZoom(z){ zoom=z; video.style.transform=`scale(${z})`; [...$('zoomBar').children].forEach((b,i)=>b.classList.toggle('on',ZOOMS[i]===z)); }
+setZoom(1);
+async function startCamera(){
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio:false,
+      video:{ facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080} } });
+    video.srcObject = st; hasStream = true;
+  } catch (e) {
+    hasStream = false; $('zoomBar').style.display='none';
+    toast('Không mở được camera trực tiếp – sẽ dùng camera hệ thống khi bấm chụp', 3500);
+  }
+}
+startCamera();
+
+$('btnShot').onclick = async () => {
+  if (hasStream && video.videoWidth) {
+    const vw=video.videoWidth, vh=video.videoHeight;
+    // crop to what is visible on screen (object-fit: cover + zoom)
+    const sw=innerWidth, sh=innerHeight, scale=Math.max(sw/vw, sh/vh)*zoom;
+    const cw=sw/scale, ch=sh/scale;
+    const src = { x:(vw-cw)/2, y:(vh-ch)/2, w:cw, h:ch };
+    stamp(video, src);
+  } else $('fileInput').click();
+};
+$('fileInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image(); im.onload = () => { stamp(im, {x:0,y:0,w:im.naturalWidth,h:im.naturalHeight}); URL.revokeObjectURL(im.src); };
+  im.src = URL.createObjectURL(f); e.target.value='';
+};
+
+/* ---------- Seven-segment renderer ---------- */
+const SEG = {'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','-':'g'};
+// LCD-style segments with 45° mitred joints and a thin gap between them (shape taken from the close-up photo)
+function segPolys(x,y,w,h,t,g){
+  const m=y+h/2;
+  return {
+    a:[[x+g,y],[x+w-g,y],[x+w-t-g,y+t],[x+t+g,y+t]],
+    d:[[x+t+g,y+h-t],[x+w-t-g,y+h-t],[x+w-g,y+h],[x+g,y+h]],
+    g:[[x+g,m],[x+t+g,m-t/2],[x+w-t-g,m-t/2],[x+w-g,m],[x+w-t-g,m+t/2],[x+t+g,m+t/2]],
+    f:[[x,y+g],[x+t,y+t+g],[x+t,m-t/2-g],[x+t/2,m-g],[x,m-g]],
+    b:[[x+w,y+g],[x+w-t,y+t+g],[x+w-t,m-t/2-g],[x+w-t/2,m-g],[x+w,m-g]],
+    e:[[x,m+g],[x+t/2,m+g],[x+t,m+t/2+g],[x+t,y+h-t-g],[x,y+h-g]],
+    c:[[x+w,m+g],[x+w-t/2,m+g],[x+w-t,m+t/2+g],[x+w-t,y+h-t-g],[x+w,y+h-g]],
+  };
+}
+function digit(c,ch,x,y,w,h,t){
+  const P = segPolys(x,y,w,h,t,t*0.06);
+  for (const k of (SEG[ch]||'')) { const p=P[k]; c.beginPath(); c.moveTo(p[0][0],p[0][1]); for (let i=1;i<p.length;i++) c.lineTo(p[i][0],p[i][1]); c.closePath(); c.fill(); }
+}
+// Seven-segment string. L/T = top-left of first glyph, gw/gh glyph size, t bar, pitch glyph-to-glyph.
+// The decimal point sits in the gap between glyphs and does not advance (as on the device). Returns right edge.
+function segText(c,str,L,T,gw,gh,t,pitch){
+  let x=L, right=L;
+  for (const ch of str) {
+    if (ch===','||ch==='.') { const s=t*1.05; c.fillRect(right+(pitch-gw)/2-s/2, T+gh-s, s, s); continue; }
+    digit(c,ch,x,T,gw,gh,t); right=x+gw; x+=pitch;
+  }
+  return right;
+}
+// Draw text stretched into an exact box: width w, height h from baseline up to the top of the tallest glyph
+function fillTextBox(c,text,x,baseline,w,h,font,letterEm=0){
+  c.save(); c.font = font.replace(/^(\d+) /,'$1 100px '); c.letterSpacing = (letterEm*100)+'px';
+  const m = c.measureText(text), tw = m.width - letterEm*100, th = m.actualBoundingBoxAscent;
+  c.translate(x, baseline); c.scale(w/tw, h/th); c.fillText(text, 0, 0); c.restore();
+}
+// Font size that makes `text` exactly `width` px wide (layout stays identical whatever fonts the phone has)
+function fitFont(c,text,width,weight,family,letterEm=0){
+  c.font = `${weight} 100px ${family}`; c.letterSpacing = (letterEm*100)+'px';
+  return 100*width/c.measureText(text).width;
+}
+
+/* ---------- Compose stamped photo ---------- */
+/* Coordinates: pixel analysis of the 1920x1280 reference. Glyph shapes and colour model: close-up reference. */
+const INFO_RED  = 'rgb(238,64,60)';          // info text core (ref brightest quartile 236,68,62)
+const LED_LIGHT = 'rgb(255,0,6)';           // HUD is red light added onto the scene (only R saturates, G/B follow the background)
+const UNIT_FONT = 'Arial,Roboto,"Helvetica Neue",sans-serif';
+const INFO_FONT = 'Roboto,Arial,"Segoe UI",sans-serif';
+async function stamp(source, src){
+  try { await document.fonts.load(`500 42px Roboto`); } catch {}
+  const MAXW = 1920;
+  const W = Math.round(Math.min(MAXW, src.w)), H = Math.round(W * src.h / src.w);
+  const cv = document.createElement('canvas'); cv.width=W; cv.height=H; const c = cv.getContext('2d');
+  c.drawImage(source, src.x, src.y, src.w, src.h, 0, 0, W, H);
+  const now = new Date(); const u = W/1920; const v = H/1280;
+
+  // map inset: x 1520-1920, y 0-300
+  if (S.map && pos) {
+    if (!mapReady || !mapAt || haversine(mapAt,pos) > 15) { mapAt={lat:pos.lat,lon:pos.lon}; await renderMap(pos.lat,pos.lon); }
+    c.drawImage(mapCanvas, W-Math.round(400*u), 0, Math.round(400*u), Math.round(300*u));
+  }
+
+  // ----- HUD: drawn as a mask at 1/5 resolution, enlarged without smoothing (LED pixel steps), then added as red light -----
+  const F = 5;                                   // one LED "pixel" = 5 px at 1920 width
+  const lo = document.createElement('canvas'); lo.width=Math.ceil(W/(F*u)); lo.height=Math.ceil(H/(F*u));
+  const l = lo.getContext('2d'); l.scale(1/(F*u), 1/(F*u)); l.fillStyle = l.strokeStyle = '#fff'; l.textBaseline='alphabetic';
+  // reticle: centre (962,524), inner r 23, outer r 47 (ref) -> ring radius 35, width 22
+  const units = [];   // unit labels are drawn at full resolution so their counters stay open
+  if (S.reticle) { l.lineWidth = 22*u; l.beginPath(); l.arc(962*u, 524*v, 35*u, 0, Math.PI*2); l.stroke(); }
+  if (S.speed) {
+    const sp = speedKmh==null ? '--' : String(Math.round(speedKmh));
+    // digits: glyph 77x166 at (989,744), bar 25, pitch 150
+    const right = segText(l, sp, 989*u, 744*v, 77*u, 166*v, 25*u, 150*u);
+    // "km/h": x 1259-1456, baseline 915
+    // box 197 x 53 (k ascender 862 -> baseline 915)
+    units.push(['km/h', right + 43*u, 915*v, 197*u, 53*v, 0.14]);
+  }
+  const d = distM();
+  if (S.dist && d!=null) {
+    // digits: glyph 50x98, first glyph left 972, top 985, bar 15, pitch 92; "m": x 1238-1290, baseline 1083
+    const right = segText(l, d.toFixed(1), 972*u, 985*v, 50*u, 98*v, 15*u, 92*u);
+    units.push(['m', right + 34*u, 1083*v, 50*u, 32*v, 0]);
+  }
+  const hi = document.createElement('canvas'); hi.width=W; hi.height=H; const h = hi.getContext('2d');
+  h.imageSmoothingEnabled = false; h.drawImage(lo, 0, 0, lo.width*F*u, lo.height*F*u);
+  h.fillStyle = '#fff'; units.forEach(([t,x,y,w,hh,ls]) => fillTextBox(h, t, x, y, w, hh, `700 ${UNIT_FONT}`, ls));
+  h.globalCompositeOperation = 'source-in'; h.fillStyle = LED_LIGHT; h.fillRect(0,0,W,H);
+  // small source label under the unit (kept sharp so it stays readable)
+  if (S.speed) { h.globalCompositeOperation='source-over'; h.font=`700 ${22*u}px Arial,sans-serif`; h.fillText('GPS', 1262*u, 946*v); }
+  c.save(); c.globalCompositeOperation = 'lighter';
+  c.globalAlpha = 0.45; c.filter = `blur(${9*u}px)`;  c.drawImage(hi,0,0);   // halo
+  c.globalAlpha = 1;    c.filter = `blur(${2.5*u}px)`; c.drawImage(hi,0,0);   // body
+  c.globalAlpha = 0.6;  c.filter = `blur(${1*u}px)`;   c.drawImage(hi,0,0);   // core saturation
+  c.restore();
+
+  // ----- info text: x 18, 4 lines, baselines 1104 / 1152 / 1200 / 1248, date line exactly 379 px wide -----
+  const lines = infoLines(now);
+  c.save(); c.letterSpacing = '0px';
+  const fs = fitFont(c, '2026/07/04 12:49:13', 379*u, 500, INFO_FONT);
+  const lh = 48*v, maxW = W - 36*u;
+  c.font = `500 ${fs}px ${INFO_FONT}`; c.fillStyle = INFO_RED; c.letterSpacing='0px'; c.textBaseline = 'alphabetic';
+  if ('filter' in c) c.filter = `blur(${0.6*u}px)`;
+  const wrapped = []; lines.forEach(l => wrap(c,l,maxW).forEach(x => wrapped.push(x)));
+  let y = 1248*v - (wrapped.length-1)*lh;
+  wrapped.forEach(l => { c.fillText(l, 18*u, y); y += lh; });
+  c.restore();
+
+  cv.toBlob(b => showPreview(b, now), 'image/jpeg', 0.92);
+}
+function wrap(c,text,maxW){
+  const words = text.split(' '), out=[]; let line='';
+  for (const w of words) { const t = line ? line+' '+w : w; if (c.measureText(t).width > maxW && line) { out.push(line); line=w; } else line=t; }
+  if (line) out.push(line); return out;
+}
+
+/* ---------- Preview / save / share ---------- */
+let lastBlob=null, lastName='';
+function showPreview(blob, d){
+  lastBlob = blob; lastName = `GPS_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.jpg`;
+  const img = $('pvImg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob);
+  $('preview').classList.add('open');
+}
+$('btnSave').onclick = () => { if (!lastBlob) return; const a=document.createElement('a'); a.href=URL.createObjectURL(lastBlob); a.download=lastName; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+$('btnShare').onclick = async () => {
+  if (!lastBlob) return; const f = new File([lastBlob], lastName, {type:'image/jpeg'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) { try { await navigator.share({files:[f], title:lastName}); } catch {} }
+  else toast('Trình duyệt không hỗ trợ chia sẻ – hãy dùng “Lưu ảnh”');
+};
+})();
+</script>
+</body>
+</html>
