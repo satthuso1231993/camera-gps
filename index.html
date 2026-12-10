@@ -56,6 +56,11 @@
   .pv-actions .btn { flex:1; text-align:center; }
   .toast { position:fixed; left:50%; top:20%; transform:translateX(-50%); background:rgba(0,0,0,.8); padding:10px 16px; border-radius:10px; display:none; z-index:20; }
   #fileInput { display:none; }
+  #pvImg { -webkit-touch-callout:default; user-select:auto; }
+  .inapp { position:fixed; left:8px; right:8px; top:calc(44px + env(safe-area-inset-top)); z-index:30; background:#ffd400; color:#000;
+           padding:10px 36px 10px 12px; border-radius:10px; font-size:14px; line-height:1.4; }
+  .inapp a { color:#000; font-weight:700; text-decoration:underline; }
+  .inapp button { position:absolute; right:6px; top:6px; border:none; background:none; font-size:18px; }
 </style>
 </head>
 <body>
@@ -103,6 +108,7 @@
 <div class="sheet" id="preview">
   <header><h2>Ảnh đã chụp</h2><button class="btn" data-close>Chụp tiếp</button></header>
   <div><img id="pvImg" alt="Ảnh đã đóng dấu"></div>
+  <p class="note" id="pvHint" style="display:none;padding:8px 16px 0;margin:0">Nhấn giữ vào ảnh ở trên, rồi chọn <b>Tải xuống</b> / <b>Lưu ảnh</b> / <b>Thêm vào Ảnh</b>.</p>
   <div class="pv-actions">
     <button class="btn" id="btnSave">⬇ Lưu ảnh</button>
     <button class="btn" id="btnShare">↗ Chia sẻ</button>
@@ -382,18 +388,51 @@ function wrap(c,text,maxW){
 }
 
 /* ---------- Preview / save / share ---------- */
+// In-app browsers (Zalo, Facebook, Messenger, Instagram...) often block downloads, sharing and GPS.
+const UA = navigator.userAgent;
+const IN_APP = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|; wv\)/i.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 let lastBlob=null, lastName='';
 function showPreview(blob, d){
   lastBlob = blob; lastName = `GPS_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.jpg`;
-  const img = $('pvImg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob);
-  $('preview').classList.add('open');
+  // data: URL so that "long-press -> save image" works in every browser, including in-app ones
+  const r = new FileReader(); r.onload = () => { $('pvImg').src = r.result; $('preview').classList.add('open'); }; r.readAsDataURL(blob);
 }
-$('btnSave').onclick = () => { if (!lastBlob) return; const a=document.createElement('a'); a.href=URL.createObjectURL(lastBlob); a.download=lastName; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
-$('btnShare').onclick = async () => {
-  if (!lastBlob) return; const f = new File([lastBlob], lastName, {type:'image/jpeg'});
-  if (navigator.canShare && navigator.canShare({files:[f]})) { try { await navigator.share({files:[f], title:lastName}); } catch {} }
-  else toast('Trình duyệt không hỗ trợ chia sẻ – hãy dùng “Lưu ảnh”');
+async function shareFile(){
+  const f = new File([lastBlob], lastName, {type:'image/jpeg'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) {
+    try { await navigator.share({files:[f]}); return true; } catch (e) { return e && e.name === 'AbortError'; }
+  }
+  return false;
+}
+function downloadFile(){
+  const a = document.createElement('a'); if (!('download' in a)) return false;
+  a.href = URL.createObjectURL(lastBlob); a.download = lastName; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 10000); return true;
+}
+function holdHint(){ toast('Nhấn giữ vào ảnh rồi chọn “Tải xuống / Lưu ảnh”', 4500); $('pvHint').style.display='block'; }
+$('btnSave').onclick = async () => {
+  if (!lastBlob) return;
+  if (IN_APP) { holdHint(); return; }
+  // iPhone: the share sheet has "Save Image" (goes to Photos); Android/PC: normal download
+  if (IS_IOS) { if (await shareFile()) return; holdHint(); return; }
+  if (downloadFile()) { toast('Đã lưu vào thư mục Tải xuống (Download)'); return; }
+  if (await shareFile()) return;
+  holdHint();
 };
+$('btnShare').onclick = async () => { if (!lastBlob) return; if (!(await shareFile())) holdHint(); };
+
+// warn when opened inside Zalo/Facebook: offer to reopen in the real browser
+if (IN_APP) {
+  const bar = document.createElement('div'); bar.className = 'inapp';
+  const isAndroid = /Android/i.test(UA);
+  const chromeUrl = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+  bar.innerHTML = 'Bạn đang mở trong ứng dụng (Zalo/Facebook…), có thể không lưu được ảnh và không lấy được GPS. ' +
+    (isAndroid ? '<a href="'+chromeUrl+'">Mở bằng Chrome</a>' : 'Bấm nút ••• hoặc biểu tượng la bàn, chọn <b>Mở bằng Safari</b>.') +
+    ' <button type="button">✕</button>';
+  bar.querySelector('button').onclick = () => bar.remove();
+  document.body.appendChild(bar);
+}
 })();
 </script>
 </body>
