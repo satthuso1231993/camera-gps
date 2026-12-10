@@ -18,6 +18,9 @@
   video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:center; }
   /* Live HUD */
   .hud { position:absolute; inset:0; pointer-events:none; }
+  .hud.rot-l, .hud.rot-r { inset:auto; left:50%; top:50%; width:100vh; height:100vw; }
+  .hud.rot-l { transform:translate(-50%,-50%) rotate(90deg); }
+  .hud.rot-r { transform:translate(-50%,-50%) rotate(-90deg); }
   .reticle { position:absolute; left:50%; top:45%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
              border:9px solid rgba(255,30,40,.85); box-shadow:0 0 14px rgba(255,0,0,.8), inset 0 0 10px rgba(255,0,0,.6); }
   .hud-speed { position:absolute; left:50%; top:60%; transform:translateX(-30%); color:var(--red); text-shadow:0 0 10px rgba(255,0,0,.7);
@@ -78,7 +81,10 @@
   <div class="bar">
     <button class="btn" id="btnSettings">⚙ Cài đặt</button>
     <button class="shutter" id="btnShot" aria-label="Chụp"></button>
-    <button class="btn" id="btnPin">📍 Ghim điểm</button>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <button class="btn" id="btnOrient">⟳ Tự động</button>
+      <button class="btn" id="btnPin">📍 Ghim điểm</button>
+    </div>
   </div>
 </div>
 <input type="file" id="fileInput" accept="image/*" capture="environment">
@@ -99,7 +105,7 @@
     <p class="note">
       Tốc độ là tốc độ di chuyển của chính điện thoại do GPS đo; khoảng cách là khoảng cách GPS từ vị trí hiện tại tới điểm bạn bấm “Ghim điểm”.
       Điện thoại không đo được tốc độ hay khoảng cách của phương tiện khác, nên ảnh luôn ghi rõ nguồn “GPS thiết bị”.<br>
-      Bản đồ © OpenStreetMap contributors, © CARTO. Địa chỉ: Nominatim (OSM).
+      Bản đồ © Esri, © OpenStreetMap contributors. Địa chỉ: Nominatim (OSM).
     </p>
   </div>
 </div>
@@ -186,8 +192,11 @@ const mapCanvas = document.createElement('canvas'); mapCanvas.width = MAP_W; map
 let mapReady = false, mapAt = null; const tileCache = new Map();
 function loadTile(z,x,y){
   const k=`${z}/${x}/${y}`; if (tileCache.has(k)) return tileCache.get(k);
-  const pr = new Promise((res,rej) => { const im=new Image(); im.crossOrigin='anonymous';
-    im.onload=()=>res(im); im.onerror=rej; im.src=`https://a.basemaps.cartocdn.com/rastertiles/voyager/${k}.png`; });
+  const get = url => new Promise((res,rej) => { const im=new Image(); im.crossOrigin='anonymous';
+    const t=setTimeout(()=>{im.src='';rej();},8000); im.onload=()=>{clearTimeout(t);res(im);}; im.onerror=()=>{clearTimeout(t);rej();}; im.src=url; });
+  // Esri street map first (reachable everywhere tested, CORS enabled), OpenStreetMap as fallback
+  const pr = get(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`)
+    .catch(() => get(`https://tile.openstreetmap.org/${k}.png`));
   tileCache.set(k, pr); pr.catch(()=>tileCache.delete(k)); return pr;
 }
 async function renderMap(lat, lon){
@@ -201,7 +210,7 @@ async function renderMap(lat, lon){
       jobs.push(loadTile(ZOOM,((tx%n)+n)%n,ty).then(im => ctx.drawImage(im, tx*256-x0, ty*256-y0)).catch(()=>{}));
   await Promise.all(jobs);
   drawPinMarker(ctx, MAP_W/2, MAP_H/2);
-  ctx.font='600 11px sans-serif'; const at='© OpenStreetMap © CARTO'; const w=ctx.measureText(at).width;
+  ctx.font='600 11px sans-serif'; const at='© Esri, © OpenStreetMap'; const w=ctx.measureText(at).width;
   ctx.fillStyle='rgba(255,255,255,.8)'; ctx.fillRect(MAP_W-w-8,MAP_H-16,w+8,16); ctx.fillStyle='#333'; ctx.fillText(at,MAP_W-w-4,MAP_H-4);
   mapReady = true;
   const live = $('mapLive').getContext('2d'); live.drawImage(mapCanvas,0,0);
@@ -257,19 +266,69 @@ async function startCamera(){
 }
 startCamera();
 
+/* ---------- Orientation ----------
+   Many phones have auto-rotate off, so the page stays portrait even when the phone is held sideways.
+   The tilt sensor tells how the phone is held; the photo is then rotated to landscape like a camera app. */
+let tilt = null;                         // 'portrait' | 'left' (top of phone to the left) | 'right'
+function onTilt(e){
+  if (e.beta==null || e.gamma==null) return;
+  const b=Math.abs(e.beta), g=e.gamma;
+  if (Math.abs(g) > 55 && b < 50) tilt = g < 0 ? 'left' : 'right';
+  else if (b > 50 && Math.abs(g) < 35) tilt = 'portrait';
+  updateOrientUI();
+}
+window.addEventListener('deviceorientation', onTilt);
+let tiltAsked = false;
+async function askTilt(){            // iOS needs a user gesture before sensor events are delivered
+  if (tiltAsked) return; tiltAsked = true;
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch {}
+}
+document.addEventListener('click', askTilt, { once:false, capture:true });
+const ORIENTS = ['auto','left','right','portrait'];
+const ORIENT_LABEL = { auto:'⟳ Tự động', left:'⟲ Ngang', right:'⟳ Ngang', portrait:'▯ Dọc' };
+if (!ORIENTS.includes(S.orient)) S.orient = 'auto';
+$('btnOrient').onclick = () => { S.orient = ORIENTS[(ORIENTS.indexOf(S.orient)+1)%ORIENTS.length]; save(); updateOrientUI(); };
+// rotation (degrees, clockwise) to apply to a frame whose pixels are w x h
+function rotationFor(w, h){
+  const screenLandscape = innerWidth > innerHeight;
+  const mode = S.orient === 'auto' ? (tilt || 'portrait') : S.orient;
+  if (w >= h || screenLandscape) return 0;          // the browser already rotated: frame is landscape
+  if (mode === 'left')  return -90;                 // phone top to the left  -> turn picture counter-clockwise
+  if (mode === 'right') return 90;
+  return 0;
+}
+function updateOrientUI(){
+  $('btnOrient').textContent = ORIENT_LABEL[S.orient] + (S.orient==='auto' && tilt && tilt!=='portrait' ? ' (ngang)' : '');
+  const r = (innerWidth > innerHeight) ? 0 : rotationFor(1, 2);
+  const hud = document.querySelector('.hud');
+  hud.classList.toggle('rot-l', r === -90); hud.classList.toggle('rot-r', r === 90);
+}
+addEventListener('resize', updateOrientUI); updateOrientUI();
+
+// Rotate, centre-crop to 3:2 (or 2:3) and scale to the reference size 1920x1280 / 1280x1920.
+function makeFrame(source, sx, sy, sw, sh, rot){
+  const rw = rot ? sh : sw, rh = rot ? sw : sh;              // size after rotation
+  const land = rw >= rh;
+  const OW = land ? 1920 : 1280, OH = land ? 1280 : 1920, ar = OW/OH;
+  let cw = rw, ch = rw/ar; if (ch > rh) { ch = rh; cw = rh*ar; }   // crop box in rotated space
+  const out = document.createElement('canvas'); out.width = OW; out.height = OH;
+  const c = out.getContext('2d'); const k = OW / cw;
+  c.translate(OW/2, OH/2); c.scale(k, k); c.rotate(rot*Math.PI/180);
+  c.drawImage(source, sx, sy, sw, sh, -sw/2, -sh/2, sw, sh);
+  return out;
+}
+
 $('btnShot').onclick = async () => {
   if (hasStream && video.videoWidth) {
     const vw=video.videoWidth, vh=video.videoHeight;
-    // crop to what is visible on screen (object-fit: cover + zoom)
-    const sw=innerWidth, sh=innerHeight, scale=Math.max(sw/vw, sh/vh)*zoom;
-    const cw=sw/scale, ch=sh/scale;
-    const src = { x:(vw-cw)/2, y:(vh-ch)/2, w:cw, h:ch };
-    stamp(video, src);
+    const cw=vw/zoom, ch=vh/zoom;                     // digital zoom = centre crop
+    stamp(makeFrame(video, (vw-cw)/2, (vh-ch)/2, cw, ch, rotationFor(vw, vh)));
   } else $('fileInput').click();
 };
 $('fileInput').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
-  const im = new Image(); im.onload = () => { stamp(im, {x:0,y:0,w:im.naturalWidth,h:im.naturalHeight}); URL.revokeObjectURL(im.src); };
+  // photos from the system camera are already upright (EXIF applied by the browser)
+  const im = new Image(); im.onload = () => { stamp(makeFrame(im, 0, 0, im.naturalWidth, im.naturalHeight, 0)); URL.revokeObjectURL(im.src); };
   im.src = URL.createObjectURL(f); e.target.value='';
 };
 
@@ -320,13 +379,17 @@ const INFO_RED  = 'rgb(238,64,60)';          // info text core (ref brightest qu
 const LED_LIGHT = 'rgb(255,0,6)';           // HUD is red light added onto the scene (only R saturates, G/B follow the background)
 const UNIT_FONT = 'Arial,Roboto,"Helvetica Neue",sans-serif';
 const INFO_FONT = 'Roboto,Arial,"Segoe UI",sans-serif';
-async function stamp(source, src){
+// frame: an already oriented and cropped canvas (1920x1280 landscape or 1280x1920 portrait)
+async function stamp(frame){
   try { await document.fonts.load(`500 42px Roboto`); } catch {}
-  const MAXW = 1920;
-  const W = Math.round(Math.min(MAXW, src.w)), H = Math.round(W * src.h / src.w);
+  const W = frame.width, H = frame.height;
   const cv = document.createElement('canvas'); cv.width=W; cv.height=H; const c = cv.getContext('2d');
-  c.drawImage(source, src.x, src.y, src.w, src.h, 0, 0, W, H);
-  const now = new Date(); const u = W/1920; const v = H/1280;
+  c.drawImage(frame, 0, 0);
+  const now = new Date();
+  // Reference layout is 1920x1280. One uniform scale (never stretched); HUD positions are kept relative to
+  // the frame centre, the info text relative to the bottom-left corner, the map to the top-right corner.
+  const u = Math.min(W,H)/1280, v = u;
+  const X = x => W/2 + (x-960)*u, Y = y => H/2 + (y-640)*u, YB = y => H - (1280-y)*u;
 
   // map inset: x 1520-1920, y 0-300
   if (S.map && pos) {
@@ -339,28 +402,29 @@ async function stamp(source, src){
   const lo = document.createElement('canvas'); lo.width=Math.ceil(W/(F*u)); lo.height=Math.ceil(H/(F*u));
   const l = lo.getContext('2d'); l.scale(1/(F*u), 1/(F*u)); l.fillStyle = l.strokeStyle = '#fff'; l.textBaseline='alphabetic';
   // reticle: centre (962,524), inner r 23, outer r 47 (ref) -> ring radius 35, width 22
+  let right0 = 0;
   const units = [];   // unit labels are drawn at full resolution so their counters stay open
-  if (S.reticle) { l.lineWidth = 22*u; l.beginPath(); l.arc(962*u, 524*v, 35*u, 0, Math.PI*2); l.stroke(); }
+  if (S.reticle) { l.lineWidth = 22*u; l.beginPath(); l.arc(X(962), Y(524), 35*u, 0, Math.PI*2); l.stroke(); }
   if (S.speed) {
     const sp = speedKmh==null ? '--' : String(Math.round(speedKmh));
     // digits: glyph 77x166 at (989,744), bar 25, pitch 150
-    const right = segText(l, sp, 989*u, 744*v, 77*u, 166*v, 25*u, 150*u);
+    const right = right0 = segText(l, sp, X(989), Y(744), 77*u, 166*v, 25*u, 150*u);
     // "km/h": x 1259-1456, baseline 915
     // box 197 x 53 (k ascender 862 -> baseline 915)
-    units.push(['km/h', right + 43*u, 915*v, 197*u, 53*v, 0.14]);
+    units.push(['km/h', right + 43*u, Y(915), 197*u, 53*v, 0.14]);
   }
   const d = distM();
   if (S.dist && d!=null) {
     // digits: glyph 50x98, first glyph left 972, top 985, bar 15, pitch 92; "m": x 1238-1290, baseline 1083
-    const right = segText(l, d.toFixed(1), 972*u, 985*v, 50*u, 98*v, 15*u, 92*u);
-    units.push(['m', right + 34*u, 1083*v, 50*u, 32*v, 0]);
+    const right = segText(l, d.toFixed(1), X(972), Y(985), 50*u, 98*v, 15*u, 92*u);
+    units.push(['m', right + 34*u, Y(1083), 50*u, 32*v, 0]);
   }
   const hi = document.createElement('canvas'); hi.width=W; hi.height=H; const h = hi.getContext('2d');
   h.imageSmoothingEnabled = false; h.drawImage(lo, 0, 0, lo.width*F*u, lo.height*F*u);
   h.fillStyle = '#fff'; units.forEach(([t,x,y,w,hh,ls]) => fillTextBox(h, t, x, y, w, hh, `700 ${UNIT_FONT}`, ls));
   h.globalCompositeOperation = 'source-in'; h.fillStyle = LED_LIGHT; h.fillRect(0,0,W,H);
   // small source label under the unit (kept sharp so it stays readable)
-  if (S.speed) { h.globalCompositeOperation='source-over'; h.font=`700 ${22*u}px Arial,sans-serif`; h.fillText('GPS', 1262*u, 946*v); }
+  if (S.speed) { h.globalCompositeOperation='source-over'; h.font=`700 ${22*u}px Arial,sans-serif`; h.fillText('GPS', right0 + 47*u, Y(946)); }
   c.save(); c.globalCompositeOperation = 'lighter';
   c.globalAlpha = 0.45; c.filter = `blur(${9*u}px)`;  c.drawImage(hi,0,0);   // halo
   c.globalAlpha = 1;    c.filter = `blur(${2.5*u}px)`; c.drawImage(hi,0,0);   // body
@@ -375,7 +439,7 @@ async function stamp(source, src){
   c.font = `500 ${fs}px ${INFO_FONT}`; c.fillStyle = INFO_RED; c.letterSpacing='0px'; c.textBaseline = 'alphabetic';
   if ('filter' in c) c.filter = `blur(${0.6*u}px)`;
   const wrapped = []; lines.forEach(l => wrap(c,l,maxW).forEach(x => wrapped.push(x)));
-  let y = 1248*v - (wrapped.length-1)*lh;
+  let y = YB(1248) - (wrapped.length-1)*lh;
   wrapped.forEach(l => { c.fillText(l, 18*u, y); y += lh; });
   c.restore();
 
